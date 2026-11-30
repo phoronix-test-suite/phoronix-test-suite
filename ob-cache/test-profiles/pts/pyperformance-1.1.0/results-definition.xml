@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<!--Phoronix Test Suite v10.8.5-->
+<!--Phoronix Test Suite v10.8.6-->
 <PhoronixTestSuite>
   <ResultsParser>
-    <OutputTemplate>Mean +- std dev: #_RESULT_# ms +- 25 ms</OutputTemplate>
-    <LineHint>Mean +- std dev</LineHint>
+    <OutputTemplate>Throughput: #_RESULT_# tasks/second</OutputTemplate>
+    <LineHint>Throughput:</LineHint>
   </ResultsParser>
 </PhoronixTestSuite>
