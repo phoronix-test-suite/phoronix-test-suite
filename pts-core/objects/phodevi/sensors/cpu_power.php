@@ -106,9 +106,21 @@ class cpu_power extends phodevi_sensor
 				$cpu_power = $in_power1_input;
 			}
 		}
-		else if(is_readable('/sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj'))
+		else if(is_readable('/sys/class/powercap/intel-rapl-mmio/intel-rapl-mmio:0/energy_uj') || is_readable('/sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj'))
 		{
-			$rapl_base_path = "/sys/class/powercap/intel-rapl/intel-rapl:";
+			// Prefer the MMIO RAPL interface when it is present and readable. On
+			// multi-die processors every MSR RAPL die zone
+			// (package-0-die-N) reports the energy of the whole package, so adding
+			// up the intel-rapl:N zones counts the package once per die. The MMIO
+			// interface has a single zone per package.
+			if(is_readable('/sys/class/powercap/intel-rapl-mmio/intel-rapl-mmio:0/energy_uj'))
+			{
+				$rapl_base_path = "/sys/class/powercap/intel-rapl-mmio/intel-rapl-mmio:";
+			}
+			else
+			{
+				$rapl_base_path = "/sys/class/powercap/intel-rapl/intel-rapl:";
+			}
 			$total_energy = 0;
 			for($x = 0; $x <= 128; $x++)
 			{
