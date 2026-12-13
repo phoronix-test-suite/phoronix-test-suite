@@ -1,16 +1,16 @@
 <?xml version="1.0"?>
-<!--Phoronix Test Suite v10.8.5-->
+<!--Phoronix Test Suite v10.8.6-->
 <PhoronixTestSuite>
   <TestInformation>
     <Title>PyPerformance</Title>
-    <AppVersion>1.11</AppVersion>
+    <AppVersion>1.14</AppVersion>
     <Description>PyPerformance is the reference Python performance benchmark suite that can be used for comparing Python implementations or also benchmarking hardware/software performance.</Description>
-    <ResultScale>Milliseconds</ResultScale>
-    <Proportion>LIB</Proportion>
+    <ResultScale>Tasks Per Second</ResultScale>
+    <Proportion>HIB</Proportion>
     <TimesToRun>3</TimesToRun>
   </TestInformation>
   <TestProfile>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <SupportedPlatforms>Linux, Solaris, MacOSX, BSD</SupportedPlatforms>
     <SoftwareType>Utility</SoftwareType>
     <TestType>System</TestType>
@@ -26,7 +26,7 @@
   </TestProfile>
   <TestSettings>
     <Default>
-      <Arguments>-r -b </Arguments>
+      <Arguments> -b </Arguments>
     </Default>
     <Option>
       <DisplayName>Benchmark</DisplayName>
@@ -35,6 +35,10 @@
         <Entry>
           <Name>async_tree_io</Name>
           <Value>async_tree_io</Value>
+        </Entry>
+        <Entry>
+          <Name>async_tree_cpu_io_mixed</Name>
+          <Value>async_tree_cpu_io_mixed</Value>
         </Entry>
         <Entry>
           <Name>asyncio_tcp_ssl</Name>
@@ -47,6 +51,10 @@
         <Entry>
           <Name>chaos</Name>
           <Value>chaos</Value>
+        </Entry>
+        <Entry>
+          <Name>concurrent_imap</Name>
+          <Value>concurrent_imap</Value>
         </Entry>
         <Entry>
           <Name>crypto_pyaes</Name>
@@ -77,6 +85,10 @@
           <Value>nbody</Value>
         </Entry>
         <Entry>
+          <Name>networkx</Name>
+          <Value>networkx</Value>
+        </Entry>
+        <Entry>
           <Name>pathlib</Name>
           <Value>pathlib</Value>
         </Entry>
@@ -97,10 +109,56 @@
           <Value>regex_compile</Value>
         </Entry>
         <Entry>
+          <Name>regex_dna</Name>
+          <Value>regex_dna</Value>
+        </Entry>
+        <Entry>
+          <Name>regex_v8</Name>
+          <Value>regex_v8</Value>
+        </Entry>
+        <Entry>
+          <Name>sphinx</Name>
+          <Value>sphinx</Value>
+        </Entry>
+        <Entry>
+          <Name>sqlalchemy_declarative</Name>
+          <Value>sqlalchemy_declarative</Value>
+        </Entry>
+        <Entry>
+          <Name>sqlglot_v2</Name>
+          <Value>sqlglot_v2</Value>
+        </Entry>
+        <Entry>
+          <Name>telco</Name>
+          <Value>telco</Value>
+        </Entry>
+        <Entry>
+          <Name>tornado_http</Name>
+          <Value>tornado_http</Value>
+        </Entry>
+        <Entry>
+          <Name>xdsl</Name>
+          <Value>xdsl</Value>
+        </Entry>
+        <Entry>
           <Name>xml_etree</Name>
           <Value>xml_etree</Value>
         </Entry>
       </Menu>
+    </Option>
+    <Option>
+      <DisplayName>Parallelism</DisplayName>
+      <Identifier>parallelism</Identifier>
+      <Menu>
+        <Entry>
+          <Name>Default</Name>
+          <Value>0</Value>
+        </Entry>
+        <Entry>
+          <Name>Multicore</Name>
+          <Value>1</Value>
+        </Entry>
+        </Menu>
     </Option>
   </TestSettings>
 </PhoronixTestSuite>
