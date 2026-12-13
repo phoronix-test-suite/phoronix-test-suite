@@ -207,16 +207,14 @@ class phodevi_memory extends phodevi_device_interface
 						}
 				}
 			}
-
 			foreach($mem_size as $i => $mem_stick)
 			{
-				if(!is_numeric(substr($mem_stick, 0, 3)) && stripos($mem_stick, 'GB') == false)
+				if(!is_numeric(substr($mem_stick, 0, 3)) && stripos($mem_stick, 'B') == false)
 				{
 					// If the memory size isn't at least three digits (basically 128MB+), chances are something is wrong, i.e. reporting flash chip from dmidecode, so get rid of it.
 					unset($mem_size[$i]);
 				}
 			}
-
 			$mem_count = count($mem_size);
 
 			if(!empty($mem_type))
@@ -258,13 +256,13 @@ class phodevi_memory extends phodevi_device_interface
 			}
 			else
 			{
-				$t = !isset($mem_size[0]) || empty($mem_size[0]) ? 0 : str_replace(array(' MB', ' GB', ' TB'), '', $mem_size[0]);
+				$t = !isset($mem_size[0]) || empty($mem_size[0]) ? 0 : str_replace(array(' MB', ' GB', ' TB', ' GiB'), '', $mem_size[0]);
 				if(($mem_count * $t) != phodevi::read_property('memory', 'capacity') && phodevi::read_property('memory', 'capacity') % $t == 0)
 				{
 					// This makes sure the correct number of RAM modules is reported...
 					// On at least Linux with dmidecode on an AMD Opteron multi-socket setup it's only showing the data for one socket
-
-					if(is_numeric($mem_size[0]))
+					// this might not be needed anymore...
+					if(false && is_numeric($mem_size[0]))
 					{
 						$mem_mb = $mem_size[0] < 1024 ? $mem_size[0] * 1024 : $mem_size[0];
 						$mem_count = ceil(phodevi::read_property('memory', 'capacity') / $mem_mb);
@@ -292,6 +290,7 @@ class phodevi_memory extends phodevi_device_interface
 					$product_string .= ' ' . $mem_part;
 				}
 
+				$mem_size[0] = str_ireplace(' GiB', 'GB', $mem_size[0]);
 				if(is_numeric($mem_size[0]) && stripos($mem_size[0], 'b') === false)
 				{
 					if($mem_size[0] >= 1024)

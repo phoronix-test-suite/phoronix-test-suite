@@ -916,6 +916,22 @@ class phodevi_cpu extends phodevi_device_interface
 						case '0x053':
 							$new_info .= ' M4';
 							break;
+						case '0x060':
+						case '0x061':
+							$new_info .= ' A18 Pro';
+							break;
+						case '0x062':
+						case '0x063':
+							$new_info .= ' M5';
+							break;
+						case '0x064':
+						case '0x065':
+							$new_info .= ' M5 Pro';
+							break;
+						case '0x072':
+						case '0x073':
+							$new_info .= ' M6';
+							break;
 					}
 				}
 				else if($implementer == '0x4e')
@@ -967,6 +983,9 @@ class phodevi_cpu extends phodevi_device_interface
 					{
 						case '0x001':
 							$new_info .= ' Oryon';
+							break;
+						case '0x002':
+							$new_info .= ' Snapdragon X2';
 							break;
 						case '0x804':
 						case '0x805':
