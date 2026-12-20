@@ -53,7 +53,7 @@ class phodevi_audio extends phodevi_device_interface
 		{
 			$win_sound = array();
 			$win32_sounddevice = shell_exec('powershell -NoProfile "(Get-WMIObject -Class win32_sounddevice | Select Name)"');
-			if(($x = strpos($win32_sounddevice, '----')) !== false)
+			if(!empty($win32_sounddevice) && ($x = strpos($win32_sounddevice, '----')) !== false)
 			{
 				$win32_sounddevice = trim(substr($win32_sounddevice, $x + 4));
 				foreach(explode("\n", $win32_sounddevice) as $sd)

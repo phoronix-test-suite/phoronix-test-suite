@@ -868,6 +868,9 @@ class phodevi_cpu extends phodevi_device_interface
 						case '0xd90':
 							$new_info .= ' C1-Premium';
 							break;
+						case '0xd96':
+							$new_info .= ' C2-Ultra';
+							break;
 					}
 				}
 				else if($implementer == '0x61')

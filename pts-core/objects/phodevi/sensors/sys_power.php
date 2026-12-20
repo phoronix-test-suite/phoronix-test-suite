@@ -3,8 +3,8 @@
 /*
 	Phoronix Test Suite
 	URLs: http://www.phoronix.com, http://www.phoronix-test-suite.com/
-	Copyright (C) 2009 - 2024, Phoronix Media
-	Copyright (C) 2009 - 2024, Michael Larabel
+	Copyright (C) 2009 - 2026, Phoronix Media
+	Copyright (C) 2009 - 2026, Michael Larabel
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -171,6 +171,13 @@ class sys_power extends phodevi_sensor
 			self::$hwmon_power_meter = $corsairpsu_power;
 			return true;
 		}
+		$total_system_power = phodevi_linux_parser::read_sysfs_node('/sys/class/hwmon/hwmon*/power1_input', 'POSITIVE_NUMERIC', array('power1_label' => 'Total System Power'), 1, true);
+		if($total_system_power != -1)
+		{
+			// Mac SMC Total System Power at least
+			self::$hwmon_power_meter = $total_system_power;
+			return true;
+		}
 
 	}
 	public function read_sensor()
@@ -334,7 +341,11 @@ class sys_power extends phodevi_sensor
 		}
 		else if(phodevi::is_macos())
 		{
-			$current = abs(phodevi_osx_parser::read_osx_system_profiler('SPPowerDataType', 'Amperage', false, array(), false)); // in mA
+			$c = abs(phodevi_osx_parser::read_osx_system_profiler('SPPowerDataType', 'Amperage', false, array(), false)); // in mA
+			if($c > 0)
+			{
+				$current = $c;
+			}
 		}
 
 		return $current;
