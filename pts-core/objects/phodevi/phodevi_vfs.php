@@ -28,7 +28,7 @@ class phodevi_vfs
 		// name => F/C - Cacheable? - File / 	Command - Additional Checks
 		// F = File, C = Command
 		'cpuinfo' => array('type' => 'F', 'F' => '/proc/cpuinfo', 'cacheable' => true, 'preserve' => true, 'subsystem' => 'CPU'),
-		'lscpu' => array('type' => 'C', 'C' => 'lscpu', 'cacheable' => true, 'preserve' => true, 'subsystem' => 'CPU'),
+		'lscpu' => array('type' => 'C', 'C' => 'lscpu', 'cacheable' => true, 'preserve' => true, 'subsystem' => 'CPU', 'env' => array('LC_ALL' => 'C', 'LANG' => 'C')),
 		'lsusb' => array('type' => 'C', 'C' => 'lsusb -v', 'cacheable' => false, 'preserve' => true, 'subsystem' => 'System'),
 		'sensors' => array('type' => 'C', 'C' => 'sensors', 'cacheable' => false, 'preserve' => true, 'subsystem' => 'System'),
 		'cc' => array('type' => 'C', 'C' => 'cc -v', 'cacheable' => false, 'preserve' => true, 'subsystem' => 'System'),
@@ -208,7 +208,17 @@ class phodevi_vfs
 							1 => array('pipe', 'w'),
 							2 => array('pipe', 'w')
 							);
-						$proc = proc_open($try['C'], $descriptor_spec, $pipes, null, null);
+						$environment = null;
+						if(isset($try['env']))
+						{
+							$environment = getenv();
+							if(!is_array($environment))
+							{
+								$environment = $_ENV;
+							}
+							$environment = array_merge($environment, $try['env']);
+						}
+						$proc = proc_open($try['C'], $descriptor_spec, $pipes, null, $environment);
 						$contents = stream_get_contents($pipes[1]);
 						fclose($pipes[1]);
 						$return_value = proc_close($proc);
